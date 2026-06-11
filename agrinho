@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agro Forte - Futuro Sustentável</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Agro Forte, Futuro Sustentável</h1>
+        <nav>
+            <a href="#sobre">Sobre</a>
+            <a href="#praticas">Práticas Sustentáveis</a>
+            <a href="#contato">Contato</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="sobre">
+            <h2>Sobre</h2>
+            <p>O equilíbrio entre produção agrícola e preservação ambiental garante um futuro sustentável para todos.</p>
+            <button id="btnSaibaMais">Saiba Mais</button>
+            <p id="maisInfo" style="display:none;">Investir em irrigação eficiente, energia renovável e solo saudável aumenta a produtividade sem prejudicar o meio ambiente.</p>
+        </section>
+
+        <section id="praticas">
+            <h2>Práticas Sustentáveis</h2>
+            <ul>
+                <li>Irrigação inteligente</li>
+                <li>Uso de energia solar</li>
+                <li>Rotação de culturas</li>
+                <li>Redução de agrotóxicos</li>
+            </ul>
+        </section>
+
+        <section id="contato">
+            <h2>Contato</h2>
+            <form id="formContato">
+                <label for="nome">Nome:</label>
+                <input type="text" id="nome" required>
+
+                <label for="email">E-mail:</label>
+                <input type="email" id="email" required>
+
+                <label for="mensagem">Mensagem:</label>
+                <textarea id="mensagem" required></textarea>
+
+                <button type="submit">Enviar</button>
+            </form>
+            <p id="feedback" style="color:green;"></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Agro Forte</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>/* Reset simples */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+    background-color: #f0f8f0;
+    color: #333;
+}
+
+header {
+    background-color: #2e7d32;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    margin: 0 10px;
+    text-decoration: none;
+}
+
+main {
+    padding: 20px;
+}
+
+section {
+    margin-bottom: 30px;
+}
+
+button {
+    background-color: #388e3c;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #2e7d32;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+input, textarea {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+footer {
+    background-color: #2e7d32;
+    color: white;
+    text-align: center;
+    padding: 10px;
+}
+
+/* Responsividade simples */
+@media (max-width: 600px) {
+    nav {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+}// Mostrar ou esconder texto adicional
+document.getElementById("btnSaibaMais").addEventListener("click", function() {
+    let info = document.getElementById("maisInfo");
+    if(info.style.display === "none") {
+        info.style.display = "block";
+    } else {
+        info.style.display = "none";
+    }
+});
+
+// Validação simples do formulário
+document.getElementById("formContato").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let nome = document.getElementById("nome").value;
+    let email = document.getElementById("email").value;
+    let mensagem = document.getElementById("mensagem").value;
+
+    if(nome && email && mensagem){
+        document.getElementById("feedback").textContent = "Mensagem enviada com sucesso!";
+        document.getElementById("formContato").reset();
+    } else {
+        document.getElementById("feedback").textContent = "Por favor, preencha todos os campos.";
+    }
+});
